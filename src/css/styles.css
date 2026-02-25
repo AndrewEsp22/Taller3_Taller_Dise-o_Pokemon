@@ -1,0 +1,390 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+    --bg: #0f0c29;          
+    --bg2: #1a1650;          
+    --card-bg: #ffffff;      
+    --accent: #e84393;       
+    --accent2: #ffcb05;      
+    --text-light: #ffffff; 
+    --shadow: 0 20px 60px rgba(232, 67, 147, 0.3);
+    --radius: 24px;
+    --color-normal: #bdbdbd;
+    --color-electric: #f7d02c;
+    --color-fire: #ee8130;
+    --color-ground: #833900;
+    --color-rock: #e9d45f;
+    --color-water: #6390f0;
+    --color-grass: #7ac74c;
+    --color-bug: #729f3f;
+    --color-flying: #3dc7ef;
+    --color-ice: #9be0ff;
+    --color-poison: #9e0a72;
+    --color-fairy: #ff87db;
+    --color-fighting: #d33333;
+    --color-psychic: #aa0080;
+    --color-steel: #616161;
+    --color-ghost: #313d70;
+    --color-dark: #222222;
+    --color-dragon: #3f23bb;
+
+
+    
+}
+.type.normal   { background: #bdbdbd; color: #000; }
+.type.electric { background: #f7d02c; color: #000; }
+.type.fire     { background: #ee8130; }
+.type.ground   { background: #833900; }
+.type.rock     { background: #e9d45f; color: #000; }
+.type.water    { background: #6390f0; }
+.type.grass    { background: #7ac74c; }
+.type.bug      { background: #729f3f; }
+.type.flying   { background: #3dc7ef; }
+.type.ice      { background: #9be0ff; color: #000; }
+.type.poison   { background: #9e0a72; }
+.type.fairy    { background: #ff87db; }
+.type.fighting { background: #d33333; }
+.type.psychic  { background: #aa0080; }
+.type.steel    { background: #616161; }
+.type.ghost    { background: #313d70; }
+.type.dark     { background: #222222; }
+.type.dragon   { background: #3f23bb; }
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, var(--bg) 0%, #302b63 50%, var(--bg2) 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232, 67, 147, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    bottom: -200px;
+    left: -200px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 203, 5, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+}
+
+header h1 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1.4rem;
+    color: var(--accent2);
+    text-shadow:
+        3px 3px 0px var(--accent),
+        6px 6px 0px rgba(232, 67, 147, 0.3);
+    letter-spacing: 2px;
+}
+
+header p {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 40px 36px 32px;
+    width: 320px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    border-radius: 0 0 4px 4px;
+}
+
+#pokemon-img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,0.2));
+}
+
+#pokemon-img:hover {
+    transform: scale(1.12) translateY(-4px);
+}
+
+#pokemon-name {
+    font-family: 'Nunito', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-top: 16px;
+    letter-spacing: -0.5px;
+}
+
+#pokemon-id {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.75rem;
+    color: #aaa;
+    margin: 6px 0 16px;
+}
+
+.types {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.type {
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.buttons button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;           
+    transition: all 0.25s ease;
+    flex: 1;
+}
+
+.prev {
+    background: var(--color-dark);
+    color: var(--text-light);
+}
+
+.next {
+    background: #b91c7d;
+    color: var(--text-light);
+}
+
+.prev:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.next:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(232, 67, 147, 0.6);
+}
+
+.prev:active,
+.next:active {
+    transform: scale(0.97);
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 12, 41, 0.85);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+    transition: opacity 0.3s ease;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: #fff;
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px 24px;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(232, 67, 147, 0.4);
+    animation: modalIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalIn {
+    from { transform: scale(0.85) translateY(20px); opacity: 0; }
+    to   { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+#close-modal {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #999;
+    line-height: 1;
+    transition: color 0.2s, transform 0.2s;
+    user-select: none;
+}
+
+#close-modal:hover {
+    color: var(--accent);
+    transform: scale(1.2) rotate(90deg);
+}
+
+#modal-name {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+#modal-img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 8px;
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,0.15));
+}
+
+#modal-id {
+    text-align: center;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.7rem;
+    color: #aaa;
+    margin-bottom: 16px;
+}
+
+.modal-info {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+.modal-info p {
+    margin-bottom: 8px;
+}
+
+.modal-info p:last-child {
+    margin-bottom: 0;
+}
+
+.modal-info strong {
+    color: var(--accent);
+}
+
+.modal-stats {
+    margin-top: 4px;
+}
+
+.modal-stats h3 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+}
+
+.stat-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 36px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #555;
+}
+
+.stat-bar-container {
+    background: #eee;
+    border-radius: 10px;
+    height: 8px;
+    overflow: hidden;
+}
+
+.stat-bar {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.8s ease;
+}
+
+.stat-value {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-align: right;
+}
+
+.click-hint {
+    font-size: 0.72rem;
+    color: #bbb;
+    margin: -8px 0 16px;
+    letter-spacing: 0.3px;
+}
